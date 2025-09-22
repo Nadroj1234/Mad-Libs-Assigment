@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Story Page</title>
+    <style>
+      .header {
+        color: cornflowerblue;
+        background-color: burlywood;
+        font-size: 55px;
+        text-align: center;
+      }
+
+      .margin_top {
+        margin-top: 10px;
+      }
+      p {
+        color: cornflowerblue;
+        font-size: 35px;
+      }
+      h3 {
+        color: cornflowerblue;
+        font-size: 50px;
+      }
+
+      .word {
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>STORY GENERATOR</h1>
+      <p>Enter the words you want to use in the story!</p>
+    </div>
+    <div class="story">
+      <form id="storyForm" class="row">
+        <div class="col-12 col-md-6 margin_top">
+          <label for="storyTitle" class="form-label">Title:</label>
+          <input id="storyTitle" type="text" required placeholder="Shrek" />
+        </div>
+        <div class="col-12 col-md-6 margin_top">
+          <label for="storyNoun" class="form-label">Noun:</label>
+          <input id="storyNoun" type="text" required placeholder="Man" />
+        </div>
+        <div class="col-12 col-md-6 margin_top">
+          <label for="storyAdjective" class="form-label">Adjective:</label>
+          <input
+            id="storyAdjective"
+            type="text"
+            required
+            placeholder="Bitter"
+          />
+        </div>
+        <div class="col-12 col-md-6 margin_top">
+          <label for="storyVerb" class="form-label">Verb:</label>
+          <input id="storyVerb" type="text" required placeholder="Walking" />
+        </div>
+        <div class="col-12 col-md-6 margin_top">
+          <label for="storyOther" class="form-label">Other:</label>
+          <input id="storyOther" type="text" required placeholder="Other" />
+        </div>
+        <button id="submitBtn" type="submit" class="margin_top">Submit</button>
+      </form>
+    </div>
+    <div>
+      <h2>Here is your story:</h2>
+      <h3 id="title"></h3>
+      <p id="paragraph"></p>
+    </div>
+    <script>
+      const storyForm = document.getElementById("storyForm");
+      const storyTitle = document.getElementById("storyTitle");
+      const storyNoun = document.getElementById("storyNoun");
+      const storyAdjective = document.getElementById("storyAdjective");
+      const storyVerb = document.getElementById("storyVerb");
+      const storyOther = document.getElementById("storyOther");
+
+      storyForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const storyNounData = storyNoun.value.trim();
+        const storyAdjectiveData = storyAdjective.value.trim();
+        const storyVerbData = storyVerb.value.trim();
+        const storyOtherData = storyOther.value.trim();
+        const storyTitleData = storyTitle.value.trim();
+
+        const paragraph = document.getElementById("paragraph");
+        const title = document.getElementById("title");
+        const stroyTitle = `${storyTitleData}`;
+        const story = `One day, a <span class="word noun">${storyNounData}</span> decided to <span class="word verb">${storyVerbData}</span> through the <span class="word adjective">${storyAdjectiveData}</span> forest. As it moved deeper into the trees, it stumbled upon a mysterious <span class="word noun">${storyOtherData}</span> lying in the grass. That moment changed everything.`;
+        paragraph.innerHTML = story;
+        title.innerHTML = stroyTitle;
+
+        storyForm.reset();
+      });
+    </script>
+  </body>
+</html>
