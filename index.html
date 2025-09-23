@@ -27,6 +27,10 @@
       .word {
         font-weight: bold;
       }
+      .highlight {
+        background: gold;
+        font-size: 1.5rem;
+      }
     </style>
   </head>
   <body>
@@ -61,6 +65,14 @@
           <label for="storyOther" class="form-label">Other:</label>
           <input id="storyOther" type="text" required placeholder="Other" />
         </div>
+        <div class="col-12 col-md-6 margin_top">
+          <label for="storyNoun" class="form-label">Noun2:</label>
+          <input id="storyNoun2" type="text" required placeholder="Man" />
+        </div>
+        <div class="col-12 col-md-6 margin_top">
+          <label for="storyNoun" class="form-label">Noun3:</label>
+          <input id="storyNoun3" type="text" required placeholder="Man" />
+        </div>
         <button id="submitBtn" type="submit" class="margin_top">Submit</button>
       </form>
     </div>
@@ -68,11 +80,14 @@
       <h2>Here is your story:</h2>
       <h3 id="title"></h3>
       <p id="paragraph"></p>
+      <p id="secondFormPara"></p>
     </div>
     <script>
       const storyForm = document.getElementById("storyForm");
       const storyTitle = document.getElementById("storyTitle");
       const storyNoun = document.getElementById("storyNoun");
+      const storyNoun2 = document.getElementById("storyNoun2");
+      const storyNoun3 = document.getElementById("storyNoun3");
       const storyAdjective = document.getElementById("storyAdjective");
       const storyVerb = document.getElementById("storyVerb");
       const storyOther = document.getElementById("storyOther");
@@ -85,15 +100,73 @@
         const storyVerbData = storyVerb.value.trim();
         const storyOtherData = storyOther.value.trim();
         const storyTitleData = storyTitle.value.trim();
+        const storyNounData2 = storyNoun2.value.trim();
+        const storyNounData3 = storyNoun3.value.trim();
 
         const paragraph = document.getElementById("paragraph");
         const title = document.getElementById("title");
         const stroyTitle = `${storyTitleData}`;
-        const story = `One day, a <span class="word noun">${storyNounData}</span> decided to <span class="word verb">${storyVerbData}</span> through the <span class="word adjective">${storyAdjectiveData}</span> forest. As it moved deeper into the trees, it stumbled upon a mysterious <span class="word noun">${storyOtherData}</span> lying in the grass. That moment changed everything.`;
+        const story = `In an <span class="word adjective">${storyAdjectiveData}</span> <span  class="word noun">${storyNounData}</span>, a lonely <span  class="word noun">${storyNounData2}</span> guarded a <span  class="word noun">${storyNounData3}</span> that could <span class="word verb">${storyVerbData}</span> with forgotten truths. Each night, it waited <span class="word other">${storyOtherData}</span>, hoping someone brave enough would come to look-and remember.`;
         paragraph.innerHTML = story;
         title.innerHTML = stroyTitle;
 
         storyForm.reset();
+
+        const secondForm = `<form id="radioForm" class="row">
+              <div>
+                  <h3>Choose One To Highlight</h3>
+
+                  <input type="radio" id="noun" name="highlight_kind" value="Noun">
+                  <label for="noun">Noun</label><br>  
+
+                  <input type="radio" id="verb" name="highlight_kind" value="Verb">
+                  <label for="verb">Verb</label><br>  
+
+                  <input type="radio" id="adjective" name="highlight_kind" value="Adjective">
+                  <label for="adjective">Adjective</label><br>  
+
+                  <input type="radio" id="other" name="highlight_kind" value="Other">
+                  <label for="other">Other</label><br>
+                  
+              </div>
+          </form>`;
+
+        const secondFormPara = document.getElementById("secondFormPara");
+        secondFormPara.innerHTML = secondForm;
+
+        const nounButton = document.getElementById("noun");
+        const verbButton = document.getElementById("verb");
+        const adjectiveButton = document.getElementById("adjective");
+        const otherButton = document.getElementById("other");
+
+        const radioForm = document.getElementById("radioForm");
+
+        radioForm.addEventListener("active", (event) => {
+          event.preventDefault();
+
+          const nounButtonData = nounButton.value.trim();
+          const verbButtonData = verbButton.value.trim();
+          const adjectiveButtonData = adjectiveButton.value.trim();
+          const otherButtonData = otherButton.value.trim();
+
+          const nounSpan = document.querySelector(".noun");
+          const verbSpan = document.querySelector(".verb");
+          const adjectiveSpan = document.querySelector(".adjective");
+          const otherSpan = document.querySelector(".other");
+
+          if (nounButtonData != "null") {
+            nounSpan.classList.add("highlight");
+          }
+          if (verbButtonData != "null") {
+            verbSpan.classList.add("highlight");
+          }
+          if (adjectiveButtonData != "null") {
+            adjectiveSpan.classList.add("highlight");
+          }
+          if (otherButtonData != "null") {
+            otherSpan.classList.add("highlight");
+          }
+        });
       });
     </script>
   </body>
